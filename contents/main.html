@@ -37,6 +37,20 @@ class="mw-headline"> Recent McXtrace News </span></h2>
 href="https://github.com/mccode-dev/McCode/wiki">Use the wiki-based
 guides<a></font></strong>
 <hr>
+<h2>November 27th, 2026: Changes in McStas/McXtrace 3.10.4</h2>
+<h3>Highlights</h3>
+<ul>
+<li><strong>Instrument display with tours and monitor data</strong>: <code>mcdisplay-webgl</code> and <code>mcdisplay-webgl-classic</code> get a tour mode that flies along the beam for making movies, with a speed slider, pause, recording, a start component and a <code>--campath</code> file. With <code>--simdir</code> (and <code>--simbins</code>) the monitor data of a simulation is drawn on the monitors and plotted next to the display, and the new <code>mcrun</code>/<code>mcgui</code> option <code>--autodisplay</code> shows it right after a run. Drawing is faster for large instruments, and <code>mcdisplay-cad</code> also exports monitor data. By <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>McXtrace mirrors and gratings corrected</strong>: <code>Mirror_curved</code> is rewritten and now supports double curvature, and <code>Mirror_elliptic</code>, <code>Mirror_parabolic</code>, <code>Grating_reflect</code> and <code>Grating_trans</code> get major physics fixes. <code>Filter</code> refracts for all shapes, including OFF files. Instruments with KB mirrors were repaired. <em>Note: results for these components and instruments change, some substantially.</em> By <a href="https://github.com/farhi">@farhi</a> and <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>Powder and crystal data cleaned up</strong>: the bundled <code>.lau</code> powder files are regenerated with NCrystal, broken <code>.laz</code> files are removed, and <code>PowderN</code>, <code>Powder_process</code>, <code>Single_crystal</code>, <code>Isotropic_Sqw</code> and <code>Texture_process</code> read the |F|² unit (barn or fm²) from the file header. <em>Note: results can change for powder and crystal samples using the bundled data.</em> By <a href="https://github.com/willend">@willend</a> (fixes <a href="https://github.com/mccode-dev/McCode/pull/2112">#2112</a>).</li>
+<li><strong>Porous samples</strong>: the new <code>PowderN_porous</code> component (McStas and McXtrace) describes a powder matrix with mesh pores, partly filled with a liquid. The <code>PSI_ICON</code> and <code>ILL_NeXT_Xray</code> imaging instruments are split into shared beamline and detector parts, with new porous-sample variants. By <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>New <code>mcmerge</code>/<code>mxmerge</code> tool</strong>: merges simulation datasets, including MCPL files via <code>mcpltool</code>. By <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>Mean values written correctly</strong>: polarisation monitors and <code>Monitor_nD</code> with <code>signal=</code> now output mean values through a central <code>DETECTOR_OUT_*_MEAN</code> routine, correct also with MPI and on intermediate saves. Data headers state <code>mean: yes</code> or <code>no</code>. <em>Note: the totals of these monitors change.</em> By <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>Instrument-level <code>METADATA</code></strong>: instruments can carry <code>METADATA</code> blocks, as in <code>mccode-antlr</code>, also written by <code>mcstas-pygen</code>. By <a href="https://github.com/g5t">@g5t</a> and <a href="https://github.com/willend">@willend</a>.</li>
+</ul>
+<p>The full, categorised list of changes, common to McStas and McXtrace as well as specific to each, is in the <a href="https://github.com/mccode-dev/McCode/releases/tag/v3.10.4">McCode v3.10.4 release notes on GitHub</a>.</p>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/mccode-dev/McCode/compare/v3.10.3...v3.10.4">https://github.com/mccode-dev/McCode/compare/v3.10.3...v3.10.4</a></p>
+<hr>
 <h2>November 18th, 2026: Changes in McStas/McXtrace 3.10.3</h2>
 <h3>Highlights</h3>
 <ul>
