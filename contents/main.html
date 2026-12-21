@@ -37,6 +37,21 @@ class="mw-headline"> Recent McXtrace News </span></h2>
 href="https://github.com/mccode-dev/McCode/wiki">Use the wiki-based
 guides<a></font></strong>
 <hr>
+<h2>December 21st, 2026: Seasons greetings and McStas/McXtrace 3.11.3</h2>
+<h3>Highlights</h3>
+<ul>
+<li><strong>SasView samples give absolute intensities</strong>: the <code>SasView_*</code> components now scatter in absolute units, as sasmodels does: no extra 1/(4π), and I(q) normalised by the particle volume (the generator had written a volume of 1 for every model). The <code>poly_gauss_coil</code>, <code>teubner_strey</code>, <code>polymer_excl_volume</code> and <code>fcc_paracrystal</code> kernels are also fixed, and one generator now serves both McStas and McXtrace. <em>Note: results for all SasView components change, by the factor 4π/V and more for the fixed kernels.</em> By <a href="https://github.com/MilanKlausz">@MilanKlausz</a> and <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>Every final speed found in dispersion samples</strong>: <code>Phonon_simple</code>, <code>Magnon_bcc</code> and the Union <code>PhononSimple_process</code> now use a new <code>dispersion-roots-lib</code> that finds every root of the dispersion relation. The old search lost both roots when two fell close together (fixes <a href="https://github.com/mccode-dev/McCode/pull/3259">#3259</a>). <em>Note: results can change.</em> By <a href="https://github.com/henrikjacobsenfys">@henrikjacobsenfys</a>.</li>
+<li><strong>Guide and source fixes</strong>: neutrons no longer slip through the inner wall of <code>Guide_curved</code> or the walls of <code>Pol_bender</code> at large radius, <code>Elliptic_guide_gravity</code> finds the first wall hit, and <code>SNS_source</code> reads its time table without an off-by-one and column shift. <em>Note: results for these components change.</em> By <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>Magnetic form factor in <code>Single_magnetic_crystal</code></strong>: the magnetic moment now includes the orbital moment (gS·S + gL·L; with gL = 0, S holds the total J and gS is the Landé g). The new <code>formfactor=1</code> option applies the Brown magnetic form factor from the atom file's j0/j2 coefficients. It is off by default. <em>Note: results for atom files with a non-zero orbital moment change.</em> By <a href="https://github.com/ebknudsen">@ebknudsen</a>.</li>
+<li><strong>New ESTIA components</strong>: <code>Pol_spiral_mirror</code>, a polarising supermirror bent as a logarithmic spiral, and <code>Slit_scanning</code>, a slit whose opening moves with time, both from the ESS ESTIA instrument model, with test instruments. <code>Elliptic_guide_gravity</code> gets per-wall mirror waviness, received from Artur Glavic (PSI). By <a href="https://github.com/willend">@willend</a>.</li>
+<li><strong>Smoother <code>mcgui</code> and <code>mcrun</code></strong>: <code>mcgui</code> gets a usable dark mode (with a <code>--palette=dark|light</code> switch), context lists of component parameters and <code>RELATIVE</code> targets in the editor, and no longer crashes under PyQt6 on a "q" key. <code>mcrun</code> gains <code>--format=Mantid</code> (McStas), <code>--mpi=auto</code> with MPICH, and creates missing parent directories for <code>-d</code>. By <a href="https://github.com/willend">@willend</a>.</li>
+</ul>
+<p>The full, categorised list of changes, common to McStas and McXtrace as well as specific to each, is in the <a href="https://github.com/mccode-dev/McCode/releases/tag/v3.11.3">McCode v3.11.3 release notes on GitHub</a>.</p>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/mccode-dev/McCode/compare/v3.11.2...v3.11.3">https://github.com/mccode-dev/McCode/compare/v3.11.2...v3.11.3</a></p>
+<p><a href="https://xmas2026.mcxtrace.org/"><img src="/files/mcxtrace-greetings-2026.png"></a>
+<p><strong>Seasons greetings from the McXtrace team - and see you in 2027!<strong>
+<hr>
 <h2>December 10th, 2026: Changes in McStas/McXtrace 3.11.2</h2>
 <h3>Highlights</h3>
 <ul>
