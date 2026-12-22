@@ -132,6 +132,18 @@ jobs:
       - name: Build site
         run: perl tools/createweb.pl -c contents -s specialcontents -l layout -w _site -p "${{ steps.pages.outputs.base_path }}"
 
+      # GitHub Pages has no server-side redirects, but serves /404.html for any missing path
+      - name: Forward old .comp/.instr URLs to GitHub
+        run: |
+          cat > _site/404.html <<END
+          <!DOCTYPE html><meta charset="utf-8"><title>404 Not found</title>
+          <p>Page not found. <a href="/">Home</a></p>
+          <script>
+          var m = location.pathname.match(/\/download\/components\/current\/(.+\.(comp|instr))$/);
+          if (m) location.replace("https://github.com/mccode-dev/McCode/blob/$TAG/$FLAVOR-comps/" + m[1]);
+          </script>
+          END
+
       # Only on this copy, not on the old server built from the same sources,
       # so the two can be told apart while the domain moves
       - name: GitHub mark in the menu
